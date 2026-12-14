@@ -11,6 +11,9 @@ import Dashboard from "./pages/Dashboard";
 import GroupList from "./features/groups/GroupList";
 import GroupDetail from "./features/groups/GroupDetail";
 import TraineeTable from "./features/trainees/TraineeTable";
+import TraineeDetail from "./features/trainees/TraineeDetail";
+import ModuleList from "./features/modules/ModuleList";
+import ModuleDetail from "./features/modules/ModuleDetail";
 
 
 export default function App() {
@@ -39,12 +42,12 @@ export default function App() {
 
           <Route path="/trainees" element={<TraineeTable />} />
           <Route path="/trainees/new" element={<PageProvisoire titre="Nouveau stagiaire" />} />
-          <Route path="/trainees/:id" element={<PageProvisoire titre="Fiche du stagiaire" />} />
+          <Route path="/trainees/:id" element={<TraineeDetail />} />
           <Route path="/trainees/:id/edit" element={<PageProvisoire titre="Modifier le stagiaire" />} />
 
-          <Route path="/modules" element={<PageProvisoire titre="Liste des modules" />} />
+          <Route path="/modules" element={<ModuleList />} />
           <Route path="/modules/new" element={<PageProvisoire titre="Nouveau module" />} />
-          <Route path="/modules/:id" element={<PageProvisoire titre="Détail du module" />} />
+          <Route path="/modules/:id" element={<ModuleDetail />} />
           <Route path="/modules/:id/edit" element={<PageProvisoire titre="Modifier le module" />} />
 
           <Route path="/grades" element={<PageProvisoire titre="Saisie des notes" />} />
