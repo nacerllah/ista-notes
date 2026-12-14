@@ -8,6 +8,9 @@ import { fetchGrades } from "./features/grades/gradesSlice";
 import Sidebar from "./components/Sidebar";
 import PageProvisoire from "./components/PageProvisoire";
 import Dashboard from "./pages/Dashboard";
+import GroupList from "./features/groups/GroupList";
+import GroupDetail from "./features/groups/GroupDetail";
+import TraineeTable from "./features/trainees/TraineeTable";
 
 
 export default function App() {
@@ -29,12 +32,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
 
-          <Route path="/groups" element={<PageProvisoire titre="Liste des groupes" />} />
+          <Route path="/groups" element={<GroupList />} />
           <Route path="/groups/new" element={<PageProvisoire titre="Nouveau groupe" />} />
-          <Route path="/groups/:id" element={<PageProvisoire titre="Détail du groupe" />} />
+          <Route path="/groups/:id" element={<GroupDetail />} />
           <Route path="/groups/:id/edit" element={<PageProvisoire titre="Modifier le groupe" />} />
 
-          <Route path="/trainees" element={<PageProvisoire titre="Liste des stagiaires" />} />
+          <Route path="/trainees" element={<TraineeTable />} />
           <Route path="/trainees/new" element={<PageProvisoire titre="Nouveau stagiaire" />} />
           <Route path="/trainees/:id" element={<PageProvisoire titre="Fiche du stagiaire" />} />
           <Route path="/trainees/:id/edit" element={<PageProvisoire titre="Modifier le stagiaire" />} />
