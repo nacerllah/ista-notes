@@ -14,6 +14,7 @@ import TraineeTable from "./features/trainees/TraineeTable";
 import TraineeDetail from "./features/trainees/TraineeDetail";
 import ModuleList from "./features/modules/ModuleList";
 import ModuleDetail from "./features/modules/ModuleDetail";
+import GroupForm from "./features/groups/GroupForm";
 
 
 export default function App() {
@@ -36,9 +37,9 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
 
           <Route path="/groups" element={<GroupList />} />
-          <Route path="/groups/new" element={<PageProvisoire titre="Nouveau groupe" />} />
+          <Route path="/groups/new" element={<GroupForm />} />
           <Route path="/groups/:id" element={<GroupDetail />} />
-          <Route path="/groups/:id/edit" element={<PageProvisoire titre="Modifier le groupe" />} />
+          <Route path="/groups/:id/edit" element={<GroupForm />} />
 
           <Route path="/trainees" element={<TraineeTable />} />
           <Route path="/trainees/new" element={<PageProvisoire titre="Nouveau stagiaire" />} />

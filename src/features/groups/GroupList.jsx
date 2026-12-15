@@ -1,8 +1,10 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { deleteGroup } from "./groupsSlice";
 import Loader from "../../components/Loader";
 
 export default function GroupList() {
+  const dispatch = useDispatch();
   const { list: groups, status, error } = useSelector((state) => state.groups);
   const trainees = useSelector((state) => state.trainees.list);
 
@@ -16,6 +18,25 @@ export default function GroupList() {
 
   function nombreStagiaires(groupId) {
     return trainees.filter((t) => t.groupId === groupId).length;
+  }
+
+  async function supprimer(groupe) {
+   const nombre = nombreStagiaires(groupe.id);
+
+   if (nombre > 0) {
+    alert(`Impossible de supprimer ${groupe.code} : il contient ${nombre} stagiaire(s).`);
+    return;
+   }
+
+   if (!window.confirm(`Supprimer le groupe ${groupe.code} ?`)) {
+    return;
+   }
+
+   try {
+    await dispatch(deleteGroup(groupe.id)).unwrap();
+   } catch (erreur) {
+    alert(erreur.message);
+   }
   }
 
   return (
@@ -45,10 +66,16 @@ export default function GroupList() {
                 <td>{g.filiere}</td>
                 <td>{g.annee === 1 ? "1re année" : "2e année"}</td>
                 <td>{nombreStagiaires(g.id)}</td>
-                <td className="text-end">
-                  <Link to={`/groups/${g.id}`} className="btn btn-sm btn-outline-primary">
+                <td className="text-end text-nowrap">
+                 <Link to={`/groups/${g.id}`} className="btn btn-sm btn-outline-primary me-1">
                     Voir
-                  </Link>
+                 </Link>
+                 <Link to={`/groups/${g.id}/edit`} className="btn btn-sm btn-outline-secondary me-1">
+                   Modifier
+                 </Link>
+                 <button className="btn btn-sm btn-outline-danger" onClick={() => supprimer(g)}>
+                   Supprimer
+                 </button>
                 </td>
               </tr>
             ))}
