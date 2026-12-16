@@ -1,3 +1,4 @@
+// ⚠️ Formule provisoire : à remplacer par celle donnée par le formateur.
 export function calculerMoyenneModule(note) {
   return (note.cc1 + note.cc2 + note.efm) / 3;
 }

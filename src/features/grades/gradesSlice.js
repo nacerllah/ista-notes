@@ -8,6 +8,16 @@ export const fetchGrades = createAsyncThunk("grades/fetch", async () => {
   return res.data;
 });
 
+export const addGrade = createAsyncThunk("grades/add", async (note) => {
+  const res = await api.post("/grades", note);
+  return res.data;
+});
+
+export const updateGrade = createAsyncThunk("grades/update", async ({ id, ...champs }) => {
+  const res = await api.patch(`/grades/${id}`, champs);
+  return res.data;
+});
+
 const gradesSlice = createSlice({
   name: "grades",
   initialState: { list: [], status: "idle", error: null },
@@ -25,6 +35,12 @@ const gradesSlice = createSlice({
       .addCase(fetchGrades.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error.message;
+      })
+      .addCase(addGrade.fulfilled, (state, action) => {
+        state.list.push(action.payload);
+      })
+      .addCase(updateGrade.fulfilled, (state, action) => {
+        state.list = state.list.map((n) => (n.id === action.payload.id ? action.payload : n));
       })
       .addCase(deleteTrainee.fulfilled, (state, action) => {
         state.list = state.list.filter((n) => n.traineeId !== action.payload);

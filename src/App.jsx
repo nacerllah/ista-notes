@@ -6,7 +6,6 @@ import { fetchTrainees } from "./features/trainees/traineesSlice";
 import { fetchModules } from "./features/modules/modulesSlice";
 import { fetchGrades } from "./features/grades/gradesSlice";
 import Sidebar from "./components/Sidebar";
-import PageProvisoire from "./components/PageProvisoire";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 import GroupList from "./features/groups/GroupList";
@@ -18,6 +17,7 @@ import TraineeForm from "./features/trainees/TraineeForm";
 import ModuleList from "./features/modules/ModuleList";
 import ModuleDetail from "./features/modules/ModuleDetail";
 import ModuleForm from "./features/modules/ModuleForm";
+import GradeSheet from "./features/grades/GradeSheet";
 import RankingTable from "./features/grades/RankingTable";
 
 
@@ -55,7 +55,7 @@ export default function App() {
           <Route path="/modules/:id" element={<ModuleDetail />} />
           <Route path="/modules/:id/edit" element={<ModuleForm />} />
 
-          <Route path="/grades" element={<PageProvisoire titre="Saisie des notes" />} />
+          <Route path="/grades" element={<GradeSheet />} />
           <Route path="/ranking" element={<RankingTable />} />
 
           <Route path="*" element={<NotFound />} />
@@ -63,4 +63,4 @@ export default function App() {
       </main>
     </div>
   ); 
-}
+} 
