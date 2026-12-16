@@ -8,6 +8,7 @@ import { fetchGrades } from "./features/grades/gradesSlice";
 import Sidebar from "./components/Sidebar";
 import PageProvisoire from "./components/PageProvisoire";
 import Dashboard from "./pages/Dashboard";
+import NotFound from "./pages/NotFound";
 import GroupList from "./features/groups/GroupList";
 import GroupDetail from "./features/groups/GroupDetail";
 import GroupForm from "./features/groups/GroupForm";
@@ -56,7 +57,7 @@ export default function App() {
           <Route path="/grades" element={<PageProvisoire titre="Saisie des notes" />} />
           <Route path="/ranking" element={<PageProvisoire titre="Classement" />} />
 
-          <Route path="*" element={<h2>Page introuvable</h2>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </div>
