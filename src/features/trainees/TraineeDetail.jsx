@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import Loader from "../../components/Loader";
@@ -15,6 +16,7 @@ export default function TraineeDetail() {
   const grades = useSelector((state) => state.grades);
   const moyennes = useSelector(selectMoyennesParStagiaire);
   const { moyenne } = useAverage(id);
+  const [dateEdition] = useState(() => new Date().toISOString().slice(0, 10));
 
   const slices = [trainees, modules, grades];
   const sliceEnErreur = slices.find((s) => s.status === "failed");
@@ -50,9 +52,19 @@ export default function TraineeDetail() {
 
   return (
     <div>
-      <Link to="/trainees" className="btn btn-link px-0 mb-2">
+      <Link to="/trainees" className="btn btn-link px-0 mb-2 d-print-none">
         ← Retour aux stagiaires
       </Link>
+
+      <div className="d-none d-print-block mb-3">
+        <p className="fw-bold mb-0">OFPPT · ISTA Temara</p>
+        <p className="h4 mb-0">Relevé de notes</p>
+        {groupe && (
+          <p className="mb-0">
+            Filière : {groupe.filiere} · Année {groupe.annee}
+          </p>
+        )}
+      </div>
 
       <div className="card mb-4">
         <div className="card-body d-flex justify-content-between align-items-start">
@@ -75,9 +87,14 @@ export default function TraineeDetail() {
               )}
             </p>
           </div>
-          <Link to={`/trainees/${id}/edit`} className="btn btn-outline-primary">
-            Modifier
-          </Link>
+          <div className="d-flex flex-wrap gap-2 d-print-none">
+            <button type="button" className="btn btn-outline-secondary" onClick={() => window.print()}>
+              Imprimer le relevé
+            </button>
+            <Link to={`/trainees/${id}/edit`} className="btn btn-outline-primary">
+              Modifier
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -117,6 +134,8 @@ export default function TraineeDetail() {
           </table>
         </div>
       )}
+
+      <p className="d-none d-print-block text-end mt-4">Édité le {formaterDate(dateEdition)}</p>
     </div>
   );
 }

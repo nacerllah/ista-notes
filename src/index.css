@@ -12,3 +12,15 @@ body {
   }
   
 }
+
+@media print {
+  body {
+    background-color: white;
+  }
+
+  .badge,
+  .table-dark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -11,7 +11,7 @@ const liens = [
 
 export default function Sidebar() {
   return (
-    <nav className="sidebar bg-dark text-white p-3">
+    <nav className="sidebar bg-dark text-white p-3 d-print-none">
       <h2 className="h4 mb-3 mb-md-4">ISTA Notes</h2>
       <ul className="nav nav-pills flex-row flex-md-column gap-1">
         {liens.map((l) => (
