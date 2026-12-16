@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk, createSelector } from "@reduxjs/toolkit";
 import api from "../../api/axios";
 import { deleteTrainee } from "../trainees/traineesSlice";
-import { calculerMoyenneGenerale, mention } from "../../utils/calculs";
+import { calculerMoyenneGenerale, classer, mention, moyenneSimple } from "../../utils/calculs";
 
 export const fetchGrades = createAsyncThunk("grades/fetch", async () => {
   const res = await api.get("/grades");
@@ -57,4 +57,21 @@ export const selectMoyennesParStagiaire = createSelector(
       return { ...t, moyenne, mention: mention(moyenne), nombreNotes: notes.length };
     })
 );
+export const selectStatsParGroupe = createSelector(
+  [(state) => state.groups.list, selectMoyennesParStagiaire],
+  (groups, moyennes) =>
+    groups.map((g) => {
+      const duGroupe = moyennes.filter((m) => m.groupId === g.id);
+      const classement = classer(duGroupe);
+      return {
+        ...g,
+        effectif: duGroupe.length,
+        nombreClasses: classement.length,
+        moyenne: moyenneSimple(classement.map((s) => s.moyenne)),
+        admis: classement.filter((s) => s.moyenne >= 10).length,
+        major: classement.length > 0 ? classement[0] : null,
+      };
+    })
+);
+
 export default gradesSlice.reducer;

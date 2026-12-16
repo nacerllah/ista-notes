@@ -18,6 +18,15 @@ export function calculerMoyenneGenerale(notes, modules) {
   return somme / sommeCoefficients;
 }
 
+export function moyenneSimple(valeurs) {
+  if (valeurs.length === 0) return null;
+  let somme = 0;
+  for (const v of valeurs) {
+    somme += v;
+  }
+  return somme / valeurs.length;
+}
+
 export function mention(moyenne) {
   if (moyenne === null) return "—";
   if (moyenne >= 16) return "Très bien";
