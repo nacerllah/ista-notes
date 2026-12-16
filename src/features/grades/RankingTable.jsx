@@ -5,6 +5,7 @@ import { selectMoyennesParStagiaire } from "./gradesSlice";
 import { classer } from "../../utils/calculs";
 import AverageBadge from "../../components/AverageBadge";
 import Loader from "../../components/Loader";
+import GroupChart from "./GroupChart";
 
 export default function RankingTable() {
   const groups = useSelector((state) => state.groups.list);
@@ -96,6 +97,8 @@ export default function RankingTable() {
           </table>
         </div>
       )}
+
+      {classement.length > 0 && <GroupChart stagiaires={classement} />}
 
       {sansNote > 0 && <p className="text-muted">{sansNote} stagiaire(s) sans note ne sont pas classé(s).</p>}
     </div>
