@@ -10,11 +10,13 @@ import PageProvisoire from "./components/PageProvisoire";
 import Dashboard from "./pages/Dashboard";
 import GroupList from "./features/groups/GroupList";
 import GroupDetail from "./features/groups/GroupDetail";
+import GroupForm from "./features/groups/GroupForm";
 import TraineeTable from "./features/trainees/TraineeTable";
 import TraineeDetail from "./features/trainees/TraineeDetail";
+import TraineeForm from "./features/trainees/TraineeForm";
 import ModuleList from "./features/modules/ModuleList";
 import ModuleDetail from "./features/modules/ModuleDetail";
-import GroupForm from "./features/groups/GroupForm";
+import ModuleForm from "./features/modules/ModuleForm";
 
 
 export default function App() {
@@ -42,14 +44,14 @@ export default function App() {
           <Route path="/groups/:id/edit" element={<GroupForm />} />
 
           <Route path="/trainees" element={<TraineeTable />} />
-          <Route path="/trainees/new" element={<PageProvisoire titre="Nouveau stagiaire" />} />
+          <Route path="/trainees/new" element={<TraineeForm />} />
           <Route path="/trainees/:id" element={<TraineeDetail />} />
-          <Route path="/trainees/:id/edit" element={<PageProvisoire titre="Modifier le stagiaire" />} />
+          <Route path="/trainees/:id/edit" element={<TraineeForm />} />
 
           <Route path="/modules" element={<ModuleList />} />
-          <Route path="/modules/new" element={<PageProvisoire titre="Nouveau module" />} />
+          <Route path="/modules/new" element={<ModuleForm />} />
           <Route path="/modules/:id" element={<ModuleDetail />} />
-          <Route path="/modules/:id/edit" element={<PageProvisoire titre="Modifier le module" />} />
+          <Route path="/modules/:id/edit" element={<ModuleForm />} />
 
           <Route path="/grades" element={<PageProvisoire titre="Saisie des notes" />} />
           <Route path="/ranking" element={<PageProvisoire titre="Classement" />} />

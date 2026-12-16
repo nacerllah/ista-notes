@@ -1,12 +1,15 @@
 import { useMemo, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { deleteTrainee } from "./traineesSlice";
 import Loader from "../../components/Loader";
 import { formaterDate } from "../../utils/format";
 
 export default function TraineeTable() {
+  const dispatch = useDispatch();
   const { list: trainees, status, error } = useSelector((state) => state.trainees);
   const groups = useSelector((state) => state.groups.list);
+  const grades = useSelector((state) => state.grades.list);
 
   const [groupeChoisi, setGroupeChoisi] = useState("");
   const [recherche, setRecherche] = useState("");
@@ -22,6 +25,21 @@ export default function TraineeTable() {
   function codeGroupe(groupId) {
     const groupe = groups.find((g) => g.id === groupId);
     return groupe ? groupe.code : "—";
+  }
+
+  async function supprimer(stagiaire) {
+    const nombreNotes = grades.filter((n) => n.traineeId === stagiaire.id).length;
+    const message = `Supprimer ${stagiaire.nom} ${stagiaire.prenom} et ses ${nombreNotes} note(s) ?`;
+  
+    if (!window.confirm(message)) {
+      return;
+    }
+  
+    try {
+      await dispatch(deleteTrainee(stagiaire.id)).unwrap();
+    } catch (erreur) {
+      alert(erreur.message);
+    }
   }
 
   if (status === "failed") {
@@ -94,10 +112,16 @@ export default function TraineeTable() {
                   <td>
                     <span className="badge text-bg-secondary">{codeGroupe(t.groupId)}</span>
                   </td>
-                  <td className="text-end">
-                    <Link to={`/trainees/${t.id}`} className="btn btn-sm btn-outline-primary">
-                      Fiche
-                    </Link>
+                  <td className="text-end text-nowrap">
+                      <Link to={`/trainees/${t.id}`} className="btn btn-sm btn-outline-primary me-1">
+                        Fiche
+                      </Link>
+                      <Link to={`/trainees/${t.id}/edit`} className="btn btn-sm btn-outline-secondary me-1">
+                        Modifier
+                      </Link>
+                      <button className="btn btn-sm btn-outline-danger" onClick={() => supprimer(t)}>
+                         Supprimer
+                      </button>
                   </td>
                 </tr>
               ))}

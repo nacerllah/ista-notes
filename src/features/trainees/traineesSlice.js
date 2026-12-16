@@ -6,6 +6,21 @@ export const fetchTrainees = createAsyncThunk("trainees/fetch", async () => {
   return res.data;
 });
 
+export const addTrainee = createAsyncThunk("trainees/add", async (stagiaire) => {
+  const res = await api.post("/trainees", stagiaire);
+  return res.data;
+});
+
+export const updateTrainee = createAsyncThunk("trainees/update", async (stagiaire) => {
+  const res = await api.put(`/trainees/${stagiaire.id}`, stagiaire);
+  return res.data;
+});
+
+export const deleteTrainee = createAsyncThunk("trainees/delete", async (id) => {
+  await api.delete(`/trainees/${id}?_dependent=grades`);
+  return id;
+});
+
 const traineesSlice = createSlice({
   name: "trainees",
   initialState: { list: [], status: "idle", error: null },
@@ -23,6 +38,15 @@ const traineesSlice = createSlice({
       .addCase(fetchTrainees.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error.message;
+      })
+      .addCase(addTrainee.fulfilled, (state, action) => {
+        state.list.push(action.payload);
+      })
+      .addCase(updateTrainee.fulfilled, (state, action) => {
+        state.list = state.list.map((t) => (t.id === action.payload.id ? action.payload : t));
+      })
+      .addCase(deleteTrainee.fulfilled, (state, action) => {
+        state.list = state.list.filter((t) => t.id !== action.payload);
       });
   },
 });

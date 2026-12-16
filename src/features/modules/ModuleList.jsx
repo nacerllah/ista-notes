@@ -1,8 +1,10 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { deleteModule } from "./modulesSlice";
 import Loader from "../../components/Loader";
 
 export default function ModuleList() {
+  const dispatch = useDispatch();
   const { list: modules, status, error } = useSelector((state) => state.modules);
   const grades = useSelector((state) => state.grades.list);
 
@@ -16,6 +18,25 @@ export default function ModuleList() {
 
   function nombreNotes(moduleId) {
     return grades.filter((n) => n.moduleId === moduleId).length;
+  }
+
+  async function supprimer(m) {
+    const nombre = nombreNotes(m.id);
+
+    if (nombre > 0) {
+      alert(`Impossible de supprimer ${m.code} : ${nombre} note(s) sont déjà saisies.`);
+      return;
+    }
+
+    if (!window.confirm(`Supprimer le module ${m.code} — ${m.intitule} ?`)) {
+      return;
+    }
+
+    try {
+      await dispatch(deleteModule(m.id)).unwrap();
+    } catch (erreur) {
+      alert(erreur.message);
+    }
   }
 
   return (
@@ -47,10 +68,16 @@ export default function ModuleList() {
                 <td>{m.coefficient}</td>
                 <td>{m.masseHoraire} h</td>
                 <td>{nombreNotes(m.id)}</td>
-                <td className="text-end">
-                  <Link to={`/modules/${m.id}`} className="btn btn-sm btn-outline-primary">
+                <td className="text-end text-nowrap">
+                  <Link to={`/modules/${m.id}`} className="btn btn-sm btn-outline-primary me-1">
                     Voir
                   </Link>
+                  <Link to={`/modules/${m.id}/edit`} className="btn btn-sm btn-outline-secondary me-1">
+                    Modifier
+                  </Link>
+                  <button className="btn btn-sm btn-outline-danger" onClick={() => supprimer(m)}>
+                    Supprimer
+                  </button>
                 </td>
               </tr>
             ))}
