@@ -2,6 +2,10 @@ import { useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import Loader from "../../components/Loader";
 import { formaterDate, formaterNote } from "../../utils/format";
+import { calculerMoyenneModule, classer } from "../../utils/calculs";
+import { selectMoyennesParStagiaire } from "../grades/gradesSlice";
+import useAverage from "../../hooks/useAverage";
+import AverageBadge from "../../components/AverageBadge";
 
 export default function TraineeDetail() {
   const { id } = useParams();
@@ -9,6 +13,8 @@ export default function TraineeDetail() {
   const groups = useSelector((state) => state.groups.list);
   const modules = useSelector((state) => state.modules);
   const grades = useSelector((state) => state.grades);
+  const moyennes = useSelector(selectMoyennesParStagiaire);
+  const { moyenne } = useAverage(id);
 
   const slices = [trainees, modules, grades];
   const sliceEnErreur = slices.find((s) => s.status === "failed");
@@ -33,6 +39,8 @@ export default function TraineeDetail() {
   }
 
   const groupe = groups.find((g) => g.id === stagiaire.groupId);
+  const classementGroupe = classer(moyennes.filter((m) => m.groupId === stagiaire.groupId));
+  const place = classementGroupe.find((c) => c.id === id);
 
   const notes = grades.list
     .filter((n) => n.traineeId === id)
@@ -54,9 +62,17 @@ export default function TraineeDetail() {
             </h1>
             <p className="mb-1">CEF : {stagiaire.cef}</p>
             <p className="mb-1">Date de naissance : {formaterDate(stagiaire.dateNaissance)}</p>
-            <p className="mb-0">
+            <p className="mb-2">
               Groupe :{" "}
               {groupe ? <Link to={`/groups/${groupe.id}`}>{groupe.code}</Link> : "—"}
+            </p>
+            <p className="mb-0 fs-5">
+              Moyenne générale : <AverageBadge moyenne={moyenne} />
+              {place && (
+                <span className="ms-3">
+                  Rang : <b>{place.rang}</b> / {classementGroupe.length}
+                </span>
+              )}
             </p>
           </div>
           <Link to={`/trainees/${id}/edit`} className="btn btn-outline-primary">
@@ -81,6 +97,7 @@ export default function TraineeDetail() {
                 <th>CC1</th>
                 <th>CC2</th>
                 <th>EFM</th>
+                <th>Moyenne</th>
               </tr>
             </thead>
             <tbody>
@@ -93,6 +110,7 @@ export default function TraineeDetail() {
                   <td>{formaterNote(n.cc1)}</td>
                   <td>{formaterNote(n.cc2)}</td>
                   <td>{formaterNote(n.efm)}</td>
+                  <td className="fw-bold">{formaterNote(calculerMoyenneModule(n))}</td>
                 </tr>
               ))}
             </tbody>

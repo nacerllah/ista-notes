@@ -1,6 +1,7 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, createSelector } from "@reduxjs/toolkit";
 import api from "../../api/axios";
 import { deleteTrainee } from "../trainees/traineesSlice";
+import { calculerMoyenneGenerale, mention } from "../../utils/calculs";
 
 export const fetchGrades = createAsyncThunk("grades/fetch", async () => {
   const res = await api.get("/grades");
@@ -31,4 +32,13 @@ const gradesSlice = createSlice({
   },
 });
 
+export const selectMoyennesParStagiaire = createSelector(
+  [(state) => state.trainees.list, (state) => state.grades.list, (state) => state.modules.list],
+  (trainees, grades, modules) =>
+    trainees.map((t) => {
+      const notes = grades.filter((n) => n.traineeId === t.id);
+      const moyenne = calculerMoyenneGenerale(notes, modules);
+      return { ...t, moyenne, mention: mention(moyenne), nombreNotes: notes.length };
+    })
+);
 export default gradesSlice.reducer;

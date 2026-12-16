@@ -18,6 +18,7 @@ import TraineeForm from "./features/trainees/TraineeForm";
 import ModuleList from "./features/modules/ModuleList";
 import ModuleDetail from "./features/modules/ModuleDetail";
 import ModuleForm from "./features/modules/ModuleForm";
+import RankingTable from "./features/grades/RankingTable";
 
 
 export default function App() {
@@ -55,7 +56,7 @@ export default function App() {
           <Route path="/modules/:id/edit" element={<ModuleForm />} />
 
           <Route path="/grades" element={<PageProvisoire titre="Saisie des notes" />} />
-          <Route path="/ranking" element={<PageProvisoire titre="Classement" />} />
+          <Route path="/ranking" element={<RankingTable />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
